@@ -1,282 +1,258 @@
-# Cybersecurity Threat Detection System with Amazon SageMaker ⚡
+Cybersecurity Threat Detection with Machine Learning
+An end-to-end machine learning project that uses AWS services to detect cybersecurity threats in network traffic data. This project demonstrates the complete ML pipeline from data preprocessing to automated model deployment.
+Project Overview
+This project builds a comprehensive cybersecurity threat detection system using machine learning techniques and AWS cloud services. The system analyzes network traffic patterns to identify potentially malicious activities in real-time.
+Project Structure
+This project demonstrates building an end-to-end machine learning pipeline for cybersecurity threat detection using Amazon Web Services (AWS). The system processes network traffic data, trains a machine learning model to classify threats, and provides real-time inference capabilities.
+Key Components
 
-This project builds and deploys a **Cybersecurity Threat Detection System** using Amazon SageMaker to identify anomalous network activity that may indicate cyberattacks such as DDoS attacks, unauthorized access, or phishing attempts.
+Data Preprocessing & Feature Engineering
 
-## Overview of Project ☁️
+Load and clean network traffic datasets (UNSW-NB15)
+Engineer meaningful features for threat detection
+Normalize and prepare data for machine learning
 
-Build a machine learning pipeline that automates the detection of cybersecurity threats using network traffic data. The system processes raw network logs, trains an XGBoost model for threat classification, and deploys it for real-time inference.
 
-## Architecture 🏗️
-```
-Raw Network Logs → S3 → Lambda (Preprocessing) → SageMaker (Training) → Model Endpoint → Real-time Threat Detection
-```
+Model Training & Evaluation
 
-## Key Components
+Train XGBoost classifier for binary threat classification
+Evaluate model performance using standard metrics
+Optimize hyperparameters for best results
 
-### Data Ingestion & Preprocessing
-- Raw network traffic logs are collected and stored in S3
-- AWS Lambda performs data transformation and feature engineering
-- Structured datasets are created for model training
 
-### Model Training & Evaluation
-- XGBoost algorithm classifies network activity as normal or malicious
-- SageMaker handles distributed training and hyperparameter tuning
-- Model performance is evaluated using security-specific metrics
+Pipeline Automation
 
-### Deployment & Inference
-- Trained models are deployed as SageMaker endpoints
-- Real-time threat detection with low-latency inference
-- CloudWatch monitoring for model performance
+Create automated ML workflows using SageMaker Pipelines
+Implement continuous training triggers with AWS EventBridge
+Set up monitoring and alerting
 
-### Pipeline Automation
-- End-to-end SageMaker Pipelines automate the entire ML workflow
-- Automated retraining based on new threat patterns
-- CI/CD integration for model updates
 
-## Services Used 🛠
+Model Deployment & Serving
 
-- **Amazon SageMaker**: Machine learning model training, deployment, and serving [ML Platform]
-- **Amazon S3**: Storage for network logs, preprocessed data, and model artifacts [Storage]  
-- **AWS Lambda**: Automated data preprocessing and feature extraction [Compute]
-- **Amazon CloudWatch**: Model performance monitoring and threat logging [Monitoring]
-- **AWS IAM**: Permissions and security policy management [Security]
+Deploy trained model as a real-time SageMaker endpoint
+Create API for live threat detection
+Test inference capabilities with sample data
 
-## Prerequisites 📋
 
-- AWS account with SageMaker access
-- Python 3.9+
-- AWS CLI configured with appropriate permissions
-- Basic understanding of machine learning and cybersecurity concepts
 
-## Setup Instructions
+Features
 
-### 1. Clone the Repository
-```bash
-git clone https://github.com/Johnholli/cybersecurity-threat-detection.git
+Real-time threat detection using machine learning
+Automated data preprocessing and feature engineering
+Scalable cloud-based training with Amazon SageMaker
+Automated retraining pipeline triggered by new data
+RESTful API endpoint for threat classification
+Comprehensive monitoring and logging
+
+Technologies Used
+
+Python - Primary programming language
+XGBoost - Machine learning algorithm for classification
+Pandas & NumPy - Data manipulation and analysis
+Scikit-learn - Data preprocessing and evaluation
+Jupyter Notebooks - Development environment
+
+Installation and Setup
+1. Clone the Repository
+bashgit clone https://github.com/Johnholli/cybersecurity-threat-detection.git
 cd cybersecurity-threat-detection
-```
+2. Install Dependencies
+bashpip install -r requirements.txt
+3. AWS Configuration
 
-### 2. Create Virtual Environment
-```bash
-python3 -m venv sagemaker_env
-source sagemaker_env/bin/activate  # On Windows: sagemaker_env\Scripts\activate
-```
+Ensure you have an AWS account with appropriate permissions
+Configure AWS CLI or use AWS Console for resource creation
+Review the cost implications before starting
 
-### 3. Install Dependencies
-```bash
-pip install -r requirements.txt
-```
+4. Follow Step-by-Step Guides
+The project is organized into sequential steps. Each step builds upon the previous one:
 
-### 4. Configure AWS Credentials
-```bash
-aws configure
-# Enter your AWS Access Key ID, Secret Access Key, Region, and output format
-```
+Start with data preprocessing
+Proceed to model training
+Implement pipeline automation
+Deploy and test the model
 
-### 5. Create S3 Buckets
-```bash
-# Create bucket for data storage
-aws s3 mb s3://cybersecurity-threat-data-$(date +%s)
+Important: Complete each step thoroughly before moving to the next, as later steps depend on resources created in earlier steps.
+Getting Started
+Prerequisites
 
-# Create bucket for model artifacts
-aws s3 mb s3://cybersecurity-models-$(date +%s)
-```
+AWS Account with appropriate permissions
+Basic knowledge of Python, machine learning, and AWS services
+Familiarity with Jupyter notebooks
 
-### 6. Set Up IAM Roles
-```bash
-# Create SageMaker execution role (via AWS CLI or Console)
-aws iam create-role --role-name SageMakerCyberSecurityRole --assume-role-policy-document file://trust-policy.json
-aws iam attach-role-policy --role-name SageMakerCyberSecurityRole --policy-arn arn:aws:iam::aws:policy/AmazonSageMakerFullAccess
-```
+Step-by-Step Implementation
+Step 1: Data Preprocessing and Feature Engineering
+Objective: Prepare network traffic data for machine learning model training.
+Key Activities:
 
-## Project Structure 📁
-```
-cybersecurity-threat-detection/
-├── data/
-│   ├── raw/                    # Raw network traffic logs
-│   └── processed/              # Preprocessed datasets
-├── notebooks/
-│   ├── data_preprocessing.ipynb
-│   ├── model_training.ipynb
-│   └── inference_testing.ipynb
-├── src/
-│   ├── preprocessing/
-│   │   ├── feature_engineering.py
-│   │   └── data_cleaning.py
-│   ├── training/
-│   │   ├── train.py
-│   │   └── evaluate.py
-│   └── inference/
-│       └── predict.py
-├── lambda/
-│   └── data_processor.py       # Lambda function code
-├── pipelines/
-│   └── threat_detection_pipeline.py
-├── requirements.txt
-├── README.md
-└── .gitignore
-```
+Create IAM Role for SageMaker with necessary permissions
+Set up Amazon SageMaker Notebook Instance
+Download UNSW-NB15 dataset and upload to S3
+Load and explore the dataset
+Perform data cleaning and feature engineering
+Apply one-hot encoding and normalization
+Save preprocessed data to S3
 
-## Step-by-Step Implementation
+Features Created:
 
-### Step 1: Data Preprocessing and Feature Engineering
-```python
-# Features extracted from network traffic:
-- Source/Destination IP addresses
-- Protocol types (TCP, UDP, ICMP)
-- Packet sizes and frequencies
-- Connection duration
-- Port numbers
-- Anomalous patterns in traffic flow
-```
+byte_ratio: Source bytes / (Destination bytes + 1)
+is_common_port: Binary flag for common ports (80, 443, 22)
+flow_intensity: Packet rate calculation
 
-### Step 2: Model Training with XGBoost
-```bash
-# Train the threat detection model
-python src/training/train.py --data-path s3://your-bucket/processed-data/
-```
+Step 2: Model Training and Testing
+Objective: Train an XGBoost model to classify network activities as normal or malicious.
+Key Activities:
 
-### Step 3: Model Deployment
-```bash
-# Deploy model to SageMaker endpoint
-python src/inference/deploy_model.py --model-name cybersecurity-xgboost
-```
+Load preprocessed data from S3
+Split data into training and testing sets (80/20 split)
+Convert data to LIBSVM format for SageMaker
+Configure XGBoost hyperparameters
+Train model using SageMaker's built-in XGBoost
+Evaluate model performance with accuracy and classification metrics
 
-### Step 4: Automated Pipeline Setup
-```bash
-# Create SageMaker Pipeline
-python pipelines/threat_detection_pipeline.py
-```
+XGBoost Configuration:
 
-## Model Performance Metrics 📊
+Objective: binary:logistic
+Number of rounds: 100
+Max depth: 5
+Learning rate (eta): 0.2
+Gamma: 4
+Min child weight: 6
+Subsample: 0.8
 
-- **Precision**: Minimizes false positive threat alerts
-- **Recall**: Maximizes detection of actual threats
-- **F1-Score**: Balanced performance metric
-- **AUC-ROC**: Model's ability to distinguish threats vs normal traffic
-- **False Positive Rate**: Critical for production cybersecurity systems
+Step 3: Pipeline Automation
+Objective: Create automated ML workflows for continuous model improvement.
+Key Activities:
 
-## Real-time Threat Detection
+Define SageMaker Pipeline workflow
+Create pipeline with data processing, training, and evaluation steps
+Set up automated retraining triggers using AWS EventBridge
+Configure Lambda functions for pipeline orchestration
+Test automation with sample data uploads
 
-### Inference Example
-```python
-import boto3
-import json
+Pipeline Components:
 
-# Initialize SageMaker runtime client
-runtime = boto3.client('sagemaker-runtime')
+Data Processing Step
+Training Step with XGBoost
+Model Evaluation Step
+Conditional Deployment Step
 
-# Sample network traffic data
-network_data = {
-    'src_ip': '192.168.1.100',
-    'dst_ip': '10.0.0.50',
-    'protocol': 'TCP',
-    'packet_size': 1024,
-    'connection_duration': 30
-}
+Step 4: Model Deployment and Serving
+Objective: Deploy the trained model as a real-time API endpoint for threat detection.
+Key Activities:
 
-# Get prediction
-response = runtime.invoke_endpoint(
-    EndpointName='cybersecurity-endpoint',
-    ContentType='application/json',
-    Body=json.dumps(network_data)
-)
+Register the trained model in SageMaker Model Registry
+Create endpoint configuration with ml.m5.large instance
+Deploy model as a SageMaker real-time endpoint
+Test endpoint with sample network traffic data
+Implement prediction interpretation logic
 
-threat_prediction = json.loads(response['Body'].read().decode())
-```
+Deployment Features:
 
-## Monitoring and Alerts 📈
+Real-time inference capability
+Scalable endpoint configuration
+CSV input format support
+Binary classification output (THREAT/SAFE)
 
-- CloudWatch dashboards for model performance
-- Real-time threat detection alerts
-- Model drift monitoring
-- Automated retraining triggers
-- Security incident logging
+AWS Services Used
 
-## Cost Considerations 💰
+Amazon SageMaker: ML model training, deployment, and pipeline orchestration
+Amazon S3: Data storage and model artifacts
+AWS Lambda: Serverless automation triggers
+Amazon EventBridge: Event-driven pipeline automation
+AWS IAM: Security and access management
+Amazon CloudWatch: Monitoring and logging
 
-- **SageMaker Training**: ~$0.50-2.00 per training job
-- **SageMaker Endpoints**: ~$0.048 per hour (ml.t2.medium)
-- **S3 Storage**: ~$0.023 per GB
-- **Lambda**: First 1M requests free
-- **CloudWatch**: ~$0.50 per million log events
+Key Results
 
-**Estimated Project Cost**: $1-2 for learning/testing
+Model Performance: High accuracy in classifying network threats vs. normal traffic
+Automated Pipeline: Continuous training and deployment workflow
+Real-time Inference: Sub-second response times for threat detection
+Scalable Architecture: Cloud-native design supporting production workloads
 
-## Security Best Practices 🔒
+Dataset Information
+The project uses the UNSW-NB15 dataset, which contains:
 
-- Use IAM roles with least-privilege access
-- Encrypt data at rest and in transit
-- Enable VPC endpoints for secure communication
-- Regular model retraining with new threat intelligence
-- Audit logs for compliance requirements
+Network traffic features from normal and malicious activities
+Binary classification labels (0=normal, 1=malicious)
+Comprehensive feature set including protocol information, byte counts, packet statistics
+Real-world network attack scenarios
 
-## Troubleshooting 🔧
+Cost Considerations
+This project uses several AWS services that incur costs:
 
-### Common Issues:
+SageMaker notebook instances and training jobs
+S3 storage for data and models
+SageMaker endpoints for real-time inference
+Lambda function executions
 
-1. **Insufficient IAM Permissions**
-   - Verify SageMaker execution role has required policies
-   - Check S3 bucket permissions
+Estimated costs for a complete project run: $10-25 USD (depending on training time and endpoint usage).
+Clean-up Instructions
+Important: To avoid ongoing charges, follow these steps after completing the project:
+SageMaker Resources
 
-2. **Training Job Failures**
-   - Validate data format and schema
-   - Check CloudWatch logs for detailed errors
+Delete Endpoints: Go to SageMaker Console → Inference → Endpoints
 
-3. **Endpoint Deployment Issues**
-   - Ensure model artifacts are properly stored in S3
-   - Verify endpoint configuration parameters
+Delete cybersecurity-threat-endpoint
+Delete associated endpoint configurations
 
-### Debug Commands:
-```bash
-# Check SageMaker training jobs
-aws sagemaker list-training-jobs
 
-# View CloudWatch logs
-aws logs describe-log-groups --log-group-name-prefix /aws/sagemaker
+Delete Models: Go to Models section
 
-# Test endpoint
-aws sagemaker-runtime invoke-endpoint --endpoint-name your-endpoint --body file://test-data.json output.json
-```
+Delete cybersecurity-threat-xgboost model
 
-## Advanced Features
 
-- **Multi-class Threat Classification**: DDoS, Malware, Intrusion attempts
-- **Anomaly Detection**: Unsupervised learning for zero-day threats  
-- **Real-time Streaming**: Integration with Kinesis for live traffic analysis
-- **Threat Intelligence Integration**: External threat feeds for model updates
-- **Automated Response**: Lambda-triggered security actions
+Stop Notebook Instance: Go to Notebook → Notebook Instances
 
-## Cleanup Instructions 🧹
+Stop and delete cybersecurity-notebook
 
-```bash
-# Delete SageMaker endpoints
-aws sagemaker delete-endpoint --endpoint-name cybersecurity-endpoint
 
-# Delete S3 buckets
-aws s3 rb s3://your-cybersecurity-bucket --force
 
-# Delete IAM roles
-aws iam delete-role --role-name SageMakerCyberSecurityRole
+Storage and Data
 
-# Delete CloudWatch log groups
-aws logs delete-log-group --log-group-name /aws/sagemaker/TrainingJobs
-```
+Delete S3 Bucket:
 
-## Contributing 🤝
+Empty bucket cybersecurity-ml-data1
+Delete the bucket entirely
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/threat-detection-improvement`)
-3. Commit your changes (`git commit -am 'Add new threat detection feature'`)
-4. Push to the branch (`git push origin feature/threat-detection-improvement`)
-5. Create a Pull Request
 
----
 
-**Author**: John Holly  
-**Date**: September 2025  
-**Version**: 1.0  
-**Estimated Time**: 2-3 hours  
-**Estimated Cost**: $1-2
+Automation Resources
 
-**Note**: This system provides near real-time threat detection optimized for learning and cost-effectiveness. For production environments, consider additional security hardening and compliance requirements.
+Delete Lambda Function:
+
+Remove trigger-cybersecurity-pipeline function
+
+
+Delete EventBridge Rule:
+
+Remove cybersecurity-data-trigger rule
+
+
+
+IAM Cleanup
+
+Delete IAM Roles:
+
+Remove SageMakerCybersecurityRole
+Remove any Lambda execution roles created
+
+
+
+Monitoring
+
+Delete CloudWatch Logs:
+
+Remove log groups starting with /aws/sagemaker/
+
+
+
+Learning Outcomes
+By completing this project, you will gain hands-on experience with:
+
+End-to-end ML pipeline development in the cloud
+Feature engineering for cybersecurity applications
+Automated model training and deployment workflows
+Real-time inference system design
+AWS cloud services integration and management
+Production ML system architecture patterns
