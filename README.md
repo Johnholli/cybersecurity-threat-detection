@@ -1,14 +1,6 @@
-# 🛡️ Cybersecurity Threat Detection with Machine Learning
-
-An end-to-end machine learning project that uses AWS services to detect cybersecurity threats in network traffic data. This project demonstrates the complete ML pipeline from data preprocessing to automated model deployment.
-
-## 📋 Project Overview
+# 🛡️ Cybersecurity Threat Detection with Machine Learning 
 
 This project builds a comprehensive cybersecurity threat detection system using machine learning techniques and AWS cloud services. The system analyzes network traffic patterns to identify potentially malicious activities in real-time.
-
-## 🏗️ Project Structure
-
-This project demonstrates building an end-to-end machine learning pipeline for cybersecurity threat detection using Amazon Web Services (AWS). The system processes network traffic data, trains a machine learning model to classify threats, and provides real-time inference capabilities.
 
 ### 🔑 Key Components
 
